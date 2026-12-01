@@ -25,49 +25,37 @@
     buttons[1]?.addEventListener('click', () => showScenario(i + 1, true));
   });
 
-  // Rotate only the operational scenarios; preserve manual navigation.
+  // Rotate the operational scenarios continuously, unless hovered or tab is hidden.
   const scenarioSection = document.querySelector('#familiar');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let scenarioTimer = null;
   let scenarioHovered = false;
-  let scenarioVisible = !('IntersectionObserver' in window);
-  function stopScenarioRotation() {
-    if (scenarioTimer !== null) clearTimeout(scenarioTimer);
-    scenarioTimer = null;
-  }
   function scheduleScenarioRotation() {
-    stopScenarioRotation();
-    if (scenarios.length < 2 || !scenarioSection || scenarioHovered ||
-        scenarioSection.contains(document.activeElement) || document.hidden ||
-        !scenarioVisible || reducedMotion.matches) return;
-    scenarioTimer = setTimeout(() => {
-      scenarioTimer = null;
-      showScenario(scenarioIndex + 1);
-      scheduleScenarioRotation();
+    if (scenarioTimer !== null) clearInterval(scenarioTimer);
+    scenarioTimer = null;
+    if (scenarios.length < 2 || !scenarioSection || reducedMotion.matches) return;
+    scenarioTimer = setInterval(() => {
+      if (!scenarioHovered && !document.hidden &&
+          !scenarioSection.querySelector('.scenario-tabs:hover, .scenario-stage:not([hidden]):hover') &&
+          !scenarioSection.querySelector(':focus-visible')) {
+        showScenario(scenarioIndex + 1);
+      }
     }, 12000);
   }
   if (scenarioSection && scenarios.length > 1) {
-    scenarioSection.addEventListener('mouseenter', () => {
-      scenarioHovered = true;
-      stopScenarioRotation();
+    scenarioSection.addEventListener('mouseover', event => {
+      scenarioHovered = !!event.target.closest('.scenario-tabs, .scenario-stage');
+    });
+    scenarioSection.addEventListener('mouseout', event => {
+      scenarioHovered = !!event.relatedTarget?.closest?.('.scenario-tabs, .scenario-stage');
     });
     scenarioSection.addEventListener('mouseleave', () => {
       scenarioHovered = false;
       scheduleScenarioRotation();
     });
-    scenarioSection.addEventListener('focusin', stopScenarioRotation);
-    scenarioSection.addEventListener('focusout', () => {
-      setTimeout(scheduleScenarioRotation, 0);
-    });
     scenarioSection.addEventListener('click', scheduleScenarioRotation);
     document.addEventListener('visibilitychange', scheduleScenarioRotation);
     reducedMotion.addEventListener?.('change', scheduleScenarioRotation);
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(entries => {
-        scenarioVisible = entries[0].isIntersecting;
-        scheduleScenarioRotation();
-      }, {threshold: 0.2}).observe(scenarioSection.querySelector('.scenario-tabs') || scenarioSection);
-    }
     scheduleScenarioRotation();
   }
 
