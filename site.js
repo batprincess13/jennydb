@@ -59,27 +59,56 @@
     scheduleScenarioRotation();
   }
 
-  const cards = [...document.querySelectorAll('.testimonial-card')];
-  const dots = [...document.querySelectorAll('.testimonial-dots button')];
-  const arrows = [...document.querySelectorAll('.testimonial-arrows button')];
-  let testimonialIndex = 0;
-  function showTestimonial(index, focus = false) {
-    if (!cards.length) return;
-    testimonialIndex = (index + cards.length) % cards.length;
-    cards.forEach((card, i) => {
-      const active = i === testimonialIndex;
-      card.hidden = !active;
-      card.setAttribute('aria-live', active ? 'polite' : 'off');
-      card.tabIndex = active ? 0 : -1;
+  // Three-card, continuously looping recommendations carousel.
+  const proof = document.querySelector('#proof');
+  const track = proof?.querySelector('.testimonial-track');
+  if (!track) return;
+  const cards = [...track.querySelectorAll('.testimonial-card')];
+  const dots = [...proof.querySelectorAll('.testimonial-dots button')];
+  const arrows = [...proof.querySelectorAll('.testimonial-arrows button')];
+  let index = 0, timer = null, moving = false;
+  const count = () => Number(getComputedStyle(track).getPropertyValue('--visible').trim()) || 3;
+  function render() {
+    cards.forEach((card,i) => {
+      const offset=(i-index+cards.length)%cards.length;
+      track.appendChild(card);
+      card.style.order=offset;
+      card.tabIndex=offset<count()?0:-1;
+      card.setAttribute('aria-hidden',offset<count()?'false':'true');
+      card.setAttribute('aria-live','off');
     });
-    dots.forEach((dot, i) => {
-      const active = i === testimonialIndex;
-      dot.classList.toggle('active', active);
-      if (active) dot.setAttribute('aria-current','true'); else dot.removeAttribute('aria-current');
+    dots.forEach((dot,i)=>{
+      dot.classList.toggle('active',i===index);
+      if(i===index) dot.setAttribute('aria-current','true'); else dot.removeAttribute('aria-current');
     });
-    if (focus) cards[testimonialIndex].focus({preventScroll:true});
   }
-  dots.forEach((dot, i) => dot.addEventListener('click', () => showTestimonial(i)));
-  arrows[0]?.addEventListener('click', () => showTestimonial(testimonialIndex - 1, true));
-  arrows[1]?.addEventListener('click', () => showTestimonial(testimonialIndex + 1, true));
+  function go(target, animate=true) {
+    if(moving||!cards.length) return;
+    target=(target+cards.length)%cards.length;
+    if(target===index) return;
+    const forward=target===(index+1)%cards.length;
+    if(!animate||!forward||reducedMotion.matches||!track.animate){index=target;render();return;}
+    moving=true;
+    const step=cards[index].getBoundingClientRect().width+parseFloat(getComputedStyle(track).columnGap);
+    const motion=track.animate([{transform:'translateX(0)'},{transform:'translateX(-'+step+'px)'}],{duration:450,easing:'ease-in-out'});
+    const finish=()=>{index=target;render();moving=false;};
+    motion.onfinish=finish;
+    motion.oncancel=finish;
+  }
+  function schedule(){
+    if(timer!==null) clearInterval(timer);
+    timer=null;
+    if(cards.length<2||reducedMotion.matches) return;
+    timer=setInterval(()=>{
+      if(!document.hidden&&!proof.matches(':hover')&&!proof.querySelector(':focus-visible')) go(index+1);
+    },7000);
+  }
+  dots.forEach((dot,i)=>dot.addEventListener('click',()=>{go(i,false);schedule();}));
+  arrows[0]?.addEventListener('click',()=>{go(index-1,false);schedule();});
+  arrows[1]?.addEventListener('click',()=>{go(index+1);schedule();});
+  proof.addEventListener('mouseleave',schedule);
+  window.addEventListener('resize',render);
+  document.addEventListener('visibilitychange',schedule);
+  reducedMotion.addEventListener?.('change',schedule);
+  render();schedule();
 })();
