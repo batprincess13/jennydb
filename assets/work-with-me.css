@@ -1,0 +1,186 @@
+.work-page {
+  width: var(--page);
+  margin-inline: auto;
+}
+
+.work-hero,
+.work-section {
+  padding-block: clamp(40px, 7vw, 96px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.work-hero h1 {
+  max-width: 16ch;
+  margin: 0 0 22px;
+  font-size: clamp(42px, 7vw, 82px);
+  font-weight: 470;
+  line-height: 1.04;
+  letter-spacing: -.055em;
+}
+
+.work-hero > p:not(.eyebrow),
+.work-section > p {
+  max-width: 66ch;
+}
+
+.work-hero > p:not(.eyebrow) {
+  font-size: clamp(17px, 2vw, 21px);
+}
+
+.work-page p,
+.work-list,
+.work-card figcaption {
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.work-page .eyebrow {
+  color: var(--gold);
+}
+
+.work-page h2 {
+  margin: 0 0 18px;
+  font-size: clamp(30px, 4.3vw, 46px);
+  font-weight: 480;
+  line-height: 1.12;
+  letter-spacing: -.035em;
+}
+
+.work-page h3 {
+  margin: 0;
+  font-size: clamp(19px, 2.1vw, 24px);
+  line-height: 1.25;
+  font-weight: 530;
+}
+
+.work-section > h3 {
+  margin-top: 28px;
+}
+
+.work-grid,
+.work-contact-grid {
+  display: grid;
+  gap: clamp(14px, 2.5vw, 28px);
+}
+
+.work-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-block: 24px;
+}
+
+.work-contact-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  margin-block: 26px;
+}
+
+.work-card {
+  min-width: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--panel);
+  border-top: 1px solid var(--rule);
+  padding: clamp(18px, 2.6vw, 32px);
+}
+
+.work-card p,
+.work-card blockquote {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.work-card .text-link {
+  align-self: flex-start;
+}
+
+.work-card figcaption {
+  margin-top: auto;
+  font-size: .88rem;
+}
+
+.work-list {
+  list-style: disc;
+  padding-inline-start: 22px;
+}
+
+.work-list li + li {
+  margin-top: 7px;
+}
+
+.work-faq details {
+  max-width: 70ch;
+  padding: 14px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.work-faq summary {
+  cursor: pointer;
+  min-height: 28px;
+}
+
+.work-faq details p {
+  padding-left: 1.15em;
+  margin-bottom: 0;
+}
+
+.work-form {
+  min-width: 0;
+  padding: clamp(18px, 3vw, 34px);
+  gap: 18px;
+}
+
+.work-form p {
+  margin: -8px 0 0;
+}
+
+.work-form select {
+  min-height: 46px;
+  width: 100%;
+  border: 1px solid var(--rule);
+  padding: 8px 12px;
+  color: var(--text);
+  background: var(--ink);
+  font: inherit;
+}
+
+.work-honeypot {
+  display: none !important;
+}
+
+.work-date-time {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.work-form input,
+.work-form textarea {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.work-form [type="submit"] {
+  align-self: flex-start;
+}
+
+.work-page :is(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 3px;
+}
+
+.work-page :is(section, form)[id] {
+  scroll-margin-top: 24px;
+}
+
+.work-privacy {
+  font-size: .9rem;
+}
+
+@media (max-width: 770px) {
+  .work-grid,
+  .work-contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
