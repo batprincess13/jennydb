@@ -1,0 +1,11 @@
+# Website continuity — 2026-12-06
+- Source: batprincess13/jennydb; production main; static HTML/CSS/JS, GitHub Pages, custom domain https://jennydb.shopandhire.net/. README supplies local preview.
+- Objective: expert-led Operations & Execution Leader brand, evidence of capabilities, prospect conversion; AI supports the core identity. Follow Branding Jenny project references.
+- Verified production commit ceb120aaf196a1ac14f90ba9afd41b8942b109f6: Pages run 172 completed successfully. Live visual/interaction verification not performed.
+- Four core pages: /, /case-studies/, /operating-principles/ (menu Principles; title How I Think and Lead), /work-with-me/ (future funnel). /work-with-me/thank-you/ remains form confirmation. Sitemap lists four core pages.
+- Shared navigation: assets/navigation.css and assets/navigation.js; Home, Case Studies, Services (/#services), Principles, About (/#about), Contact (/#contact), separate Work with me CTA (/#work-engagements). Current section/page pink indicator. Responsive navigation wraps.
+- Six retired service routes remain redirect stubs, excluded from sitemap: fractional-operations-leadership -> /#services; operations-systems-process-improvement -> /operating-principles/#systems; delegation-systems -> /operating-principles/#leadership; ai-enabled-operations -> /operating-principles/#ai; chief-of-staff-strategic-execution and legal-operations-practice-support -> /work-with-me/. Four LinkedIn article links preserved in Principles.
+- Do not redesign funnel yet or change CTA destination until authorized; later build dedicated acquisition funnel distinct from homepage and redirect Work with me CTA to it.
+- Existing FormSubmit integration (README); do not change form endpoint, hosting, DNS, assets, or unrelated page content without authorization.
+- Resume: independently validate live navigation appearance across pages, mobile/tablet/desktop, Contact target, retired redirects and contact flow without sending unsolicited test submissions. Deployment success is not live verification. Then work on funnel only when requested.
+- Continuity branch: housekeeping/website-continuity; documentation only, separate from production main to avoid housekeeping-triggered deployment. Fetch branch explicitly. Update only on explicit Housekeeping invocation.
