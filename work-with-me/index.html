@@ -14,7 +14,7 @@
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="stylesheet" href="/assets/index-N8EMWZv2.css">
 <link rel="stylesheet" href="/assets/work-with-me.css">
-<link rel="stylesheet" href="/assets/navigation.css"></head>
+<link rel="stylesheet" href="/assets/navigation.css"><script src="/contact-form.js" defer></script></head>
 <body class="__variable_geist_0i6i0ix __variable_geist_mono_0ciy58n antialiased">
 <header class="site-header unified-header"><a class="wordmark" href="/" aria-label="Jenny Delumen-Buenaobra, home"><span>Jenny</span><span>Delumen-Buenaobra</span></a><nav class="primary-nav" aria-label="Primary navigation"><a href="/" data-nav="home">Home</a><a href="/case-studies/" data-nav="cases">Case Studies</a><a href="/#services" data-nav="services">Services</a><a href="/operating-principles/" data-nav="principles">Principles</a><a href="/#about" data-nav="about">About</a><a href="/#contact" data-nav="contact">Contact</a></nav><a class="header-cta" href="/#work-engagements" data-nav="work" aria-current="location">Work with me</a></header>
 <main class="work-page">
@@ -93,10 +93,8 @@
   <h2 id="work-contact">Let’s talk</h2>
   <p>Have an opportunity, an operational challenge, or a project in mind? Send a message to start the conversation. If you prefer to discuss it on a call, you can request a time instead.</p>
   <div class="work-contact-grid">
-    <form id="send-an-inquiry" class="call-request-form work-form" action="https://formsubmit.co/9f73a15350b113c3a89011099e7c73e2" method="post">
-  <input type="hidden" name="_subject" value="Website inquiry | Jenny Delumen-Buenaobra">
-  <input type="hidden" name="_template" value="table">
-  <input type="hidden" name="_next" value="https://jennydb.shopandhire.net/work-with-me/thank-you/">
+    <form id="send-an-inquiry" class="call-request-form work-form" data-branding-contact action="https://jennyforms.shopandhire.net/contact.php" method="post">
+  <input type="hidden" name="formType" value="inquiry">
   <input type="hidden" name="source" value="work-with-me">
   <input type="text" class="work-honeypot" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
   <h3>Send an inquiry</h3>
@@ -114,11 +112,10 @@
   </label>
   <label><span>Message</span><textarea name="message" rows="4" required></textarea></label>
   <button class="button button-primary" type="submit">Send inquiry</button>
+  <p data-form-feedback role="status" aria-live="polite" hidden></p>
 </form>
-    <form id="request-a-call" class="call-request-form work-form" action="https://formsubmit.co/9f73a15350b113c3a89011099e7c73e2" method="post">
-  <input type="hidden" name="_subject" value="Website call request | Jenny Delumen-Buenaobra">
-  <input type="hidden" name="_template" value="table">
-  <input type="hidden" name="_next" value="https://jennydb.shopandhire.net/work-with-me/thank-you/">
+    <form id="request-a-call" class="call-request-form work-form" data-branding-contact action="https://jennyforms.shopandhire.net/contact.php" method="post">
+  <input type="hidden" name="formType" value="call">
   <input type="hidden" name="source" value="work-with-me">
   <input type="text" class="work-honeypot" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
   <h3>Request a call</h3>
@@ -133,6 +130,7 @@
   <label><span>Time zone</span><input type="text" name="timezone" placeholder="e.g. Asia/Manila" required></label>
   <label><span>What would you like to discuss?</span><textarea name="context" rows="3" required></textarea></label>
   <button class="button button-primary" type="submit">Send call request</button>
+  <p data-form-feedback role="status" aria-live="polite" hidden></p>
 </form>
   </div>
   <p class="work-privacy">FormSubmit delivers your message by email. Your details are used to respond to your inquiry. Please avoid including confidential client, case or personal information.</p>
