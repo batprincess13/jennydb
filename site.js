@@ -74,6 +74,7 @@
       track.appendChild(card);
       card.style.order=offset;
       card.tabIndex=offset<count()?0:-1;
+      card.querySelectorAll('.testimonial-profile-link').forEach(link => {link.tabIndex=offset<count()?0:-1;});
       card.setAttribute('aria-hidden',offset<count()?'false':'true');
       card.setAttribute('aria-live','off');
     });
